@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-
+import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:async';
+import 'dart:io';
 class NewNotes extends StatelessWidget {
   
   void addNewNote(String s){
@@ -7,6 +11,17 @@ class NewNotes extends StatelessWidget {
   }
 
   void valOnChange(s){
+    get() async {
+    Directory documentsDirectory = await getApplicationDocumentsDirectory();
+
+    }
+    String path = join(documentsDirectory.path, "demo.db");
+    Database database = await openDatabase(path, version: 1,
+    onCreate: (Database db, int version) async {
+      // When creating the db, create the table
+      await db.execute(
+          "CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
+    });
     print(s);
   }
 
