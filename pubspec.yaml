@@ -1,10 +1,19 @@
 name: chabarkhi
 description: A new Flutter project.
 
+# flutter:
+#   plugin:
+#     androidPackage: com.tekartik.sqflite
+#     pluginClass: SqflitePlugin
+
 dependencies:
   flutter:
     sdk: flutter
-
+  sqflite:
+    path: https://github.com/tekartik/sqflite.git
+  plugin:
+    # androidPackage: com.tekartik.sqfli/te
+    # pluginClass: SqflitePlugin
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^0.1.0
