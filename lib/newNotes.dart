@@ -13,15 +13,16 @@ class NewNotes extends StatelessWidget {
   void valOnChange(s){
     get() async {
     Directory documentsDirectory = await getApplicationDocumentsDirectory();
-
-    }
     String path = join(documentsDirectory.path, "demo.db");
     Database database = await openDatabase(path, version: 1,
     onCreate: (Database db, int version) async {
-      // When creating the db, create the table
-      await db.execute(
-          "CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
+      await db.execute( "CREATE TABLE Test (id INTEGER PRIMARY KEY, name TEXT, value INTEGER, num REAL)");
+      print('db created');
     });
+    get();
+    
+    }
+      // When creating the db, create the table
     print(s);
   }
 

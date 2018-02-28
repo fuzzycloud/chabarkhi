@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class Home extends StatelessWidget {
+   deleteData(String s){
+    print(s);
+  }
   @override
   Widget build(BuildContext context) {
     return new Scaffold(
@@ -13,13 +16,17 @@ class Home extends StatelessWidget {
           ),
           body : new Container(
               child: new ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(20.0),
                 children: <Widget>[
-                  const Text('I\'m dedicating every day to you'),
-                  const Text('Domestic life was never quite my style'),
-                  const Text('When you smile, you knock me out, I fall apart'),
-                  const Text('And I thought I was so smasdart'),
+                  new Card(
+                    child: new Column(
+                      children: <Widget>[
+                      new ListTile(
+                          title: const Text('asd'),
+                          trailing: new RaisedButton (onPressed: null,child: const Icon(Icons.delete),),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               )
             )
