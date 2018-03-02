@@ -6,23 +6,23 @@ class Home extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    return new Scaffold(
-          appBar: new AppBar(
-            title: new Text('Chabarkhi')
+    return Scaffold(
+          appBar: AppBar(
+            title: Text('Chabarkhi')
           ),
-          floatingActionButton: new FloatingActionButton(
+          floatingActionButton: FloatingActionButton(
             onPressed: (){Navigator.of(context).pushNamed('/NewNote');},
-            child: new Icon(Icons.add),
+            child: Icon(Icons.add),
           ),
-          body : new Container(
-              child: new ListView(
+          body : Container(
+              child: ListView(
                 children: <Widget>[
-                  new Card(
-                    child: new Column(
+                  Card(
+                    child: Column(
                       children: <Widget>[
-                      new ListTile(
-                          title: const Text('asd'),
-                          trailing: new RaisedButton (onPressed: null,child: const Icon(Icons.delete),),
+                      ListTile(
+                          title: const Text('aasdsd'),
+                          trailing: RaisedButton (onPressed: null,child: const Icon(Icons.delete),),
                         ),
                       ],
                     ),
