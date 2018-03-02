@@ -75,13 +75,29 @@ class NewNotes extends StatelessWidget {
   void addNewNote(String s){
     print(s);
     mylist.add(tmp);
-    print(tmp);
+    print(mylist);
+
+    
   }
 
   void valOnChange(s){
     tmp = s;
   }
 
+   void _showAlert(String value) {
+    if(value.isEmpty) return;
+
+    AlertDialog dialog = new AlertDialog(
+      content: new Text(value,
+      style: new TextStyle(fontSize: 30.0),),
+      actions: <Widget>[
+        new FlatButton(onPressed: (){}, child: new Text('Yes')),
+        new FlatButton(onPressed: (){}, child: new Text('No')),
+      ],
+    );
+
+    showDialog(child: dialog, context: null);
+  }
   @override
   Widget build(BuildContext context) {
     return new Scaffold(
@@ -97,7 +113,11 @@ class NewNotes extends StatelessWidget {
                 ),
               new RaisedButton(
                 child:  new Text('Add'),
-                onPressed: (){addNewNote("Pressed");}
+                onPressed: (){
+                  addNewNote("Pressed");
+                  // Navigator.pop(context);
+                  _showAlert('asd');
+                  }
               )
             ],
           ),
