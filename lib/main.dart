@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 // import 'package:chabarkhi/newNotes.dart';
 // import 'package:chabarkhi/MyHome.dart';
 
-List<String> mylist = new List();
+List<String> mylist = List();
 
 void main() {
-  runApp(new MaterialApp(
+  runApp( MaterialApp(
     title: 'Flutter Tutorial',
-    home: new Chabarkhi(),
+    home:  Chabarkhi(),
   ));
 }
 
@@ -15,20 +15,20 @@ void main() {
     
 //   }
 class Chabarkhi extends  StatelessWidget{
-  // List <String> data = new List();
+  // List <String> data = List();
  
   void youpressedit(String s){
     print(s);
   }
   @override
   Widget build(BuildContext context){
-    return new MaterialApp(
+    return MaterialApp(
         routes: <String,WidgetBuilder>{
-          '/NewNote': (BuildContext context) => new NewNotes(),
-          '/Home': (BuildContext context) => new Home()
+          '/NewNote': (BuildContext context) => NewNotes(),
+          '/Home': (BuildContext context) => Home()
         },
         title: "Chabarkhi",
-        home: new Home(),
+        home: Home(),
     );
   }
 }
@@ -40,25 +40,25 @@ class Home extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    return new Scaffold(
-          appBar: new AppBar(
-            title: new Text('Chabarkhi')
+    return Scaffold(
+          appBar: AppBar(
+            title: Text('Chabarkhi')
           ),
-          floatingActionButton: new FloatingActionButton(
+          floatingActionButton: FloatingActionButton(
             onPressed: (){Navigator.of(context).pushNamed('/NewNote');},
-            child: new Icon(Icons.add),
+            child: Icon(Icons.add),
           ),
-          body : new Container(
-              child: new ListView(
+          body : Container(
+              child: ListView(
                 children: <Widget>[
-                  new Card(
-                    child: new Column(
+                  Card(
+                    child: Column(
                       children: <Widget>[
-                        new ListTile(
+                        ListTile(
                           onTap: deleteData(),
                           title: const Text('asd'),
-                          trailing: new IconButton(onPressed: deleteData(),icon: new Icon(Icons.delete,)),
-                          leading: new IconButton(onPressed: deleteData(),icon: new Icon(Icons.delete,)),
+                          trailing: IconButton(onPressed: deleteData(),icon: Icon(Icons.delete,)),
+                          leading: IconButton(onPressed: deleteData(),icon: Icon(Icons.delete,)),
                         ),
                       ],
                     ),
@@ -87,12 +87,12 @@ class NewNotes extends StatelessWidget {
    void _showAlert(String value) {
     if(value.isEmpty) return;
 
-    AlertDialog dialog = new AlertDialog(
-      content: new Text(value,
-      style: new TextStyle(fontSize: 30.0),),
+    AlertDialog dialog = AlertDialog(
+      content: Text(value,
+      style: TextStyle(fontSize: 30.0),),
       actions: <Widget>[
-        new FlatButton(onPressed: (){}, child: new Text('Yes')),
-        new FlatButton(onPressed: (){}, child: new Text('No')),
+        FlatButton(onPressed: (){}, child: Text('Yes')),
+        FlatButton(onPressed: (){}, child: Text('No')),
       ],
     );
 
@@ -100,19 +100,19 @@ class NewNotes extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    return new Scaffold(
-      appBar: new AppBar(title: new Text('New note'),),
-      body: new Container(
-        padding: new EdgeInsets.all(32.0),
-        child: new Center(
-          child: new Column(
+    return Scaffold(
+      appBar: AppBar(title: Text('note'),),
+      body: Container(
+        padding: EdgeInsets.all(32.0),
+        child: Center(
+          child: Column(
             children: <Widget>[
-              new Text('Enter your text here'),
-              new TextField(
+              Text('Enter your text here'),
+              TextField(
                 onChanged: (String value){valOnChange(value);},
                 ),
-              new RaisedButton(
-                child:  new Text('Add'),
+              RaisedButton(
+                child:  Text('Add'),
                 onPressed: (){
                   addNewNote("Pressed");
                   // Navigator.pop(context);
