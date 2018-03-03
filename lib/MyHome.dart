@@ -15,6 +15,8 @@ class Home extends StatelessWidget {
             child: Icon(Icons.add),
           ),
           body : Container(
+            height: 56.3,
+            // padding: EdgeInsetsGeometry(12.0),
               child: ListView(
                 children: <Widget>[
                   Card(

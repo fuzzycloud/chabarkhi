@@ -18,7 +18,7 @@ class NewNotes extends StatelessWidget {
         child: Center(
           child: Column(
             children: <Widget>[
-              Text('Enter your text here'),
+              Text('Enter your text here...'),
               TextField(
                 onChanged: (String value){valOnChange(value);},
                 ),
