@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:chabarkhi/newNotes.dart';
 import 'package:chabarkhi/MyHome.dart';
 // import 'MyHome.dart';
-// import 'Database.dart';
+import 'Database.dart';
 // import 'dart:async';
 // import 'dart:io';
 // List<String> mylist = List();
 
 void main() {
-  
+  DatabaseClient dc = new DatabaseClient();
+  dc.create();
   runApp( MaterialApp(
     title: 'Flutter Tutorial',
     home:  Chabarkhi(),
