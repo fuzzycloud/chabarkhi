@@ -7,7 +7,7 @@ class NewNotes extends StatelessWidget {
   void addNewNote(String s) async{
     print(s);
     DatabaseClient dc = new DatabaseClient();
-    // dc.create();
+    await dc.create();
     await dc.insertData(s1);
   }
 

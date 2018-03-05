@@ -18,9 +18,9 @@ void main() {
 
 
 class Chabarkhi extends  StatelessWidget{
-  
+
   void youpressedit(String s){
-    
+
     print(s);
   }
   @override
