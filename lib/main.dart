@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:chabarkhi/newNotes.dart';
 import 'package:chabarkhi/MyHome.dart';
-
+// import 'Database.dart';
+// import 'dart:async';
+// import 'dart:io';
 List<String> mylist = List();
 
 void main() {
+  
   runApp( MaterialApp(
     title: 'Flutter Tutorial',
     home:  Chabarkhi(),
@@ -13,6 +16,7 @@ void main() {
 
 
 class Chabarkhi extends  StatelessWidget{
+  
   void youpressedit(String s){
     print(s);
   }

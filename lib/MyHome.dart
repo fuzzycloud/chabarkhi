@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
-
+import 'Database.dart';
 class Home extends StatelessWidget {
    deleteData(String s){
     print(s);
   }
+  void anotherfunction () async{
+    DatabaseClient dc = new DatabaseClient();
+    print('you called me ');
+    await dc.create();
+  }
   @override
   Widget build(BuildContext context) {
+    anotherfunction();
     return Scaffold(
           appBar: AppBar(
             title: Text('Chabarkhi')

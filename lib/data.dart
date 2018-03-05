@@ -1,5 +1,5 @@
-class Data {
-  final String note;
-  final int id;
-  Data({this.note,this.id}){}
+class DataNotes {
+  String note;
+  // final int id;
+  DataNotes({this.note}){}
 }

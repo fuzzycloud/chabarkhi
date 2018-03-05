@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
+import 'Database.dart';
+import 'data.dart';
 class NewNotes extends StatelessWidget {
-  
+  DataNotes dn = new DataNotes();
+  String s1;
   void addNewNote(String s){
     print(s);
+    DatabaseClient dc = new DatabaseClient();
+    // dc.insertData(dn.note);
   }
 
   void valOnChange(s){
     print(s);
+    s1 = s;
+    dn.note = s;
   }
 
   @override
