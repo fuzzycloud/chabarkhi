@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:chabarkhi/newNotes.dart';
 import 'package:chabarkhi/MyHome.dart';
+// import 'MyHome.dart';
 // import 'Database.dart';
 // import 'dart:async';
 // import 'dart:io';
-List<String> mylist = List();
+// List<String> mylist = List();
 
 void main() {
   
@@ -18,6 +19,7 @@ void main() {
 class Chabarkhi extends  StatelessWidget{
   
   void youpressedit(String s){
+    
     print(s);
   }
   @override
@@ -25,10 +27,10 @@ class Chabarkhi extends  StatelessWidget{
     return MaterialApp(
         routes: <String,WidgetBuilder>{
           '/NewNote': (BuildContext context) => NewNotes(),
-          '/Home': (BuildContext context) => Home()
+          '/Home': (BuildContext context) => HomeScreen()
         },
         title: "Chabarkhi",
-        home: Home(),
+        home:  new HomeScreen(),
     );
   }
 }

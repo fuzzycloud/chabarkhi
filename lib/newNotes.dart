@@ -4,10 +4,10 @@ import 'data.dart';
 class NewNotes extends StatelessWidget {
   DataNotes dn = new DataNotes();
   String s1;
-  void addNewNote(String s){
+  void addNewNote(String s) async{
     print(s);
     DatabaseClient dc = new DatabaseClient();
-    // dc.insertData(dn.note);
+    await dc.insertData(s1);
   }
 
   void valOnChange(s){
