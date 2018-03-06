@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
-// import 'package:chabarkhi/Database.dart';
 import 'Database.dart';
-// import 'Database.dart';
-
-
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -11,12 +7,17 @@ class HomeScreen extends StatefulWidget {
 }
 
 class HomeScreenState extends State<HomeScreen> {
+  var data;
+  List<String> d = ['hey','asd','test3'];
+  // d.add('asdzx');
   fetchData() async{
     print('why you click me ?');
-    DatabaseClient db = new DatabaseClient();
-    List<Map> list = await db.fetchDataRaw();
-    print(list);
+    this.setState((){
+      DatabaseClient db = new DatabaseClient(); 
+      this.data = db.fetchDataRaw();
+    });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,25 +35,33 @@ class HomeScreenState extends State<HomeScreen> {
         // automaticallyImplyLeading: tr\,
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: (){Navigator.of(context).pushNamed('/NewNote');},
+        onPressed: (){
+          Navigator.of(context).pushNamed('/NewNote');
+        },
         child: Icon(Icons.add),
       ),
       body : Container(
         height: 56.3,
         // padding: EdgeInsetsGeometry(12.0),
-          child: ListView(
-            children: <Widget>[
-              Card(
-                child: Column(
-                  children: <Widget>[
-                  ListTile(
-                      title: const Text('aasdsd'),
-                      trailing: RaisedButton (onPressed: null,child: const Icon(Icons.delete),),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+        
+          child: ListView.builder(
+            itemBuilder: (BuildContext context,int index){
+              return new Card(
+                  child: new Text(d[index] + "index is $index"),
+              );
+            },
+            // children: <Widget>[
+            //   Card(
+            //     child: Column(
+            //       children: <Widget>[
+            //       ListTile(
+            //           title: const Text('aasdsd'),
+            //           trailing: RaisedButton (onPressed: null,child: const Icon(Icons.delete),),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ],
           )
         )
       );

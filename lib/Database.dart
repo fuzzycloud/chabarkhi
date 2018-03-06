@@ -17,16 +17,17 @@ class DatabaseClient {
   Future<void> create() async {
     print('database created');
     var dbPath = await getPath();
-    deleteDatabase(dbPath); //Delete database for fresh start
     print("Database deleted");
     var db = await openDatabase(dbPath, version: 1, onCreate: createDatabase);
-    print(' $db');
+    print('$db');
   }
 
-  Future<void> fetchDataRaw() async {
+  Future fetchDataRaw() async {
     var dbPath = await getPath();
     var db = await openDatabase(dbPath);
-    print(await db.rawQuery("select * from notes"));
+    var result = await db.query("notes");
+    print(result);
+    return result;
   }
 
   Future createDatabase(Database db, int version) async {
@@ -49,7 +50,7 @@ class DatabaseClient {
     //   // ["another name", 12345678, 3.1416]);
     //   // print("inserted2: $id2");
     // });
-    String query = 'INSERT INTO notes (title) VALUES("HUY")';
+    String query = 'INSERT INTO notes (title) VALUES("$s")';
     await db.rawInsert(query);
     // String q = "SELECT * FROM notes";
     var result = await db.query("notes");

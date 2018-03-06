@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'Database.dart';
 import 'data.dart';
-class NewNotes extends StatelessWidget {
+
+class NewNotes extends StatefulWidget{
+  @override
+  NewNotesState createState() => new NewNotesState();
+}
+class NewNotesState extends State<NewNotes> {
+
+  final TextEditingController controller = new TextEditingController();
   DataNotes dn = new DataNotes();
   String s1;
   void addNewNote(String s) async{
@@ -29,10 +36,20 @@ class NewNotes extends StatelessWidget {
               Text('Enter your text here...'),
               TextField(
                 onChanged: (String value){valOnChange(value);},
+                decoration: InputDecoration(
+                  hintText: "what you wanna do today"
+                ),
+                controller: controller,
                 ),
               RaisedButton(
                 child:  Text('Add'),
-                onPressed: (){addNewNote("Pressed");}
+                onPressed: (){
+                  addNewNote("Pressed");
+                  setState((){
+
+                  });
+                  controller.text = "";
+                }
               )
             ],
           ),
