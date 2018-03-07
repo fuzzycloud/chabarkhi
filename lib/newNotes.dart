@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'Database.dart';
-import 'data.dart';
-/**
- * File name should be same as class name
- * Follow naming convention
- * Also write comments above class  that what that class it doing
- */
+import 'Database2.dart';
+import 'Data.dart';
+
 class NewNotes extends StatefulWidget{
   @override
   NewNotesState createState() => new NewNotesState();
@@ -18,8 +15,15 @@ class NewNotesState extends State<NewNotes> {
   void addNewNote(String s) async{
     print(s);
     DatabaseClient dc = new DatabaseClient();
-    await dc.create();
-    await dc.insertData(s1);
+    DataNotes dn = new DataNotes();
+    dn.note = s;
+    Todo todo = new Todo();
+    TodoProvider todoProvider = new TodoProvider();
+    String path = await initDeleteDb("simple_todo.db");
+    todo.title = s;
+    await todoProvider.open(path);  
+    var x = await todoProvider.insert(todo);
+    print("Value inserted $todo with id = $x");
   }
 
   void valOnChange(s){
