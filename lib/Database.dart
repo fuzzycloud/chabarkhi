@@ -4,6 +4,12 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path_provider/path_provider.dart';
 
+/**
+ * Kunjan - Try to write provider so you can map it to concrete Note item. That will help you to manage state
+ * Try not to use row-query, row-insert whenver possible. As it did make things easy but you are losing the check
+ * Create database delete method so it will make things easy when you messed up
+ */
+
 class DatabaseClient {
   // Database db; // no global variable to manage
 

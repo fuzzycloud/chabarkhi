@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'Database.dart';
 import 'data.dart';
-
+/**
+ * File name should be same as class name
+ * Follow naming convention
+ * Also write comments above class  that what that class it doing
+ */
 class NewNotes extends StatefulWidget{
   @override
   NewNotesState createState() => new NewNotesState();

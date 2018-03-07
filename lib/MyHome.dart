@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'Database.dart';
-
+/**
+ * Remove unsued commented code
+ */
 class HomeScreen extends StatefulWidget {
   @override
   HomeScreenState createState() => new HomeScreenState();

@@ -16,7 +16,9 @@ void main() {
   ));
 }
 
-
+/**
+ * Stateless component should have event ?
+*/
 class Chabarkhi extends  StatelessWidget{
 
   void youpressedit(String s){
