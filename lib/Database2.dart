@@ -37,6 +37,12 @@ class Todo {
 class TodoProvider {
   Database db;
 
+  Future<String> getPath() async{
+    Directory path = await getApplicationDocumentsDirectory();
+    String p = join(path.path, "chabarkhi.db");
+    return p;
+  }
+  
   Future open(String path) async {
     db = await openDatabase(path, version: 1,
         onCreate: (Database db, int version) async {
@@ -50,6 +56,7 @@ create table $tableTodo (
   }
 
   Future<Todo> insert(Todo todo) async {
+    print(todo.toMap());
     todo.id = await db.insert(tableTodo, todo.toMap());
     return todo;
   }
@@ -58,7 +65,9 @@ create table $tableTodo (
     List<Map> maps = await db.query(tableTodo,
         columns: [columnId, columnDone, columnTitle],
         where: "$columnId = ?",
-        whereArgs: [id]);
+        whereArgs:[id]);
+        var x = await db.rawQuery("select * from todo where _id = $id");
+        print(x);
     if (maps.length > 0) {
       return new Todo.fromMap(maps.first);
     }

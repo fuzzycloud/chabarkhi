@@ -13,23 +13,30 @@ class NewNotesState extends State<NewNotes> {
   DataNotes dn = new DataNotes();
   String s1;
   void addNewNote(String s) async{
-    print(s);
-    DatabaseClient dc = new DatabaseClient();
-    DataNotes dn = new DataNotes();
-    dn.note = s;
+    // print(s);
+    // DatabaseClient dc = new DatabaseClient();
+    // DataNotes dn = new DataNotes();
+    // dn.note = s;
     Todo todo = new Todo();
     TodoProvider todoProvider = new TodoProvider();
-    String path = await initDeleteDb("simple_todo.db");
-    todo.title = s;
+    String path = await initDeleteDb("chabarkhi.db");
+    todo.title = s1;
+    todo.done = false;
+    print(' s = $s');
+    print(todo.toMap());
     await todoProvider.open(path);  
-    var x = await todoProvider.insert(todo);
+    Todo x = await todoProvider.insert(todo);
     print("Value inserted $todo with id = $x");
+    print(todo.id);
   }
 
   void valOnChange(s){
+    setState( () {
     print(s);
     s1 = s;
     dn.note = s;
+
+    });
   }
 
   @override

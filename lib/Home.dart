@@ -11,10 +11,12 @@ class HomeScreenState extends State<HomeScreen> {
   var data;
   List<String> d = ['test1','test2','test3'];
   fetchData() async{
-      Todo td = new Todo();
-      TodoProvider tp = new TodoProvider() ;
-      td = await tp.getTodo(0);
-      print('$td');
+    Todo todo = new Todo();
+    TodoProvider todoProvider = new TodoProvider();
+    String path = await initDeleteDb("chabarkhi.db");
+    await todoProvider.open(path);  
+    var x = await todoProvider.getTodo(1);
+    print("Value inserted $todo with id = $x");
   }
 
   @override
