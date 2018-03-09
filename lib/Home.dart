@@ -1,22 +1,33 @@
 import 'package:flutter/material.dart';
-import 'Database.dart';
-import 'Database2.dart';
+import 'note_type_provider.dart';
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key key}) : super(key:key);
+
   @override
   HomeScreenState createState() => new HomeScreenState();
+
 }
 
 class HomeScreenState extends State<HomeScreen> {
-  var data;
-  List<String> d = ['test1','test2','test3'];
+  List<String> d = [];
+
+  @override
+  void initState() {
+    fetchData();
+    super.initState();
+  }
+
   fetchData() async{
-    Todo todo = new Todo();
     TodoProvider todoProvider = new TodoProvider();
-    String path = await initDeleteDb("chabarkhi.db");
-    await todoProvider.open(path);  
-    var x = await todoProvider.getTodo(1);
-    print("Value inserted $todo with id = $x");
+    await todoProvider.open();
+    var res = await todoProvider.getTodos();
+    await todoProvider.close();
+    setState((){
+      print(res);
+      d.clear();
+      res.forEach((item) => d.add(item.title));
+    });
   }
 
   @override
@@ -24,7 +35,7 @@ class HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Chabarkhi'),
-        centerTitle:true, 
+        centerTitle:true,
         primary:true,
         actions: <Widget>[
           IconButton(
@@ -47,7 +58,8 @@ class HomeScreenState extends State<HomeScreen> {
               Text(
                 d[index]
                 ),
-            ],)
+            ],
+            )
           );
         }
       ),
