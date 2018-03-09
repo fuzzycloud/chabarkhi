@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:chabarkhi/NewNotes.dart';
 import 'package:chabarkhi/Home.dart';
-import 'Database.dart';
-
+import 'new_note.dart';
 void main() {
   // DatabaseClient dc = new DatabaseClient();
   runApp( new Chabarkhi());
 }
 
 class Chabarkhi extends  StatelessWidget{
-
-  void youpressedit(String s){
-    print(s);
+  Chabarkhi() {
+    print("Chabarkhi constructor called");
   }
   @override
   Widget build(BuildContext context){
