@@ -10,6 +10,24 @@ class HomeScreen extends StatefulWidget {
 }
 
 class HomeScreenState extends State<HomeScreen> {
+//   Future<T> showMenu<T>({
+//   BuildContext context,
+//   RelativeRect position,
+//   @required List<PopupMenuEntry<T>> items,
+//   T initialValue,
+//   double elevation: 8.0,
+// }) {
+//   assert(context != null);
+//   assert(items != null && items.isNotEmpty);
+//   return Navigator.push(context, new _PopupMenuRoute<T>(
+//     position: position,
+//     items: items,
+//     initialValue: initialValue,
+//     elevation: elevation,
+//     theme: Theme.of(context, shadowThemeOnly: true),
+//     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+//   ));
+// }
   List<String> d = [];
 
   @override
@@ -49,19 +67,41 @@ class HomeScreenState extends State<HomeScreen> {
         },
         child: Icon(Icons.add),
       ),
-      body : ListView.builder(
-        itemCount: d.length,
-        itemBuilder: (BuildContext context,int index){
-          return new Card(
-            color: Colors.red,
-            child: Row(children: <Widget>[
-              Text(
-                d[index]
+      body : ListView(
+        // itemCount: d.length,
+        // tra
+        // itemBuilder: (BuildContext context,int index){
+        //   return new Card(
+        //     color: Colors.red,
+        //     child: Row(children: <Widget>[
+        //       Text(
+        //         d[index]
+        //         ),
+        //     ],
+        //     )
+        //   );
+        // }
+        children: <Widget>[
+          ListTile(
+            title: Text("Something"),
+            trailing: PopupMenuButton(
+              itemBuilder: (BuildContext context) => <PopupMenuItem<String>>[
+                new PopupMenuItem<String>(
+                  value: "Hey",
+                  child: const Text('Context menu item one')
                 ),
-            ],
+                const PopupMenuItem<String>(
+                  enabled: false,
+                  child: const Text('A disabled menu item')
+                ),
+                new PopupMenuItem<String>(
+                  value: "Hello",
+                  child: const Text('Context menu item three')
+                ),
+              ]
+            ),
             )
-          );
-        }
+        ],
       ),
       );
   }
