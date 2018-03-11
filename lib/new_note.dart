@@ -46,6 +46,7 @@ class NewNotesState extends State<NewNotes> {
                   },
                   decoration:
                       InputDecoration(hintText: "what you wanna do today"),
+                      // style: ,
                   controller: controller,
                 ),
                 RaisedButton(
