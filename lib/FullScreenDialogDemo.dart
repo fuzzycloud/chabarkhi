@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+// import 'package:intl/intl.dart';
 class FullScreenDialogDemo extends StatefulWidget {
   @override
   FullScreenDialogDemoState createState() => new FullScreenDialogDemoState();
