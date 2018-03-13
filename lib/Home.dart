@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'note_type_provider.dart';
 
@@ -10,34 +12,34 @@ class HomeScreen extends StatefulWidget {
 }
 
 class HomeScreenState extends State<HomeScreen> {
-  List<String> d = [];
-  List<bool> done = [];
-  void youcallme(s){
-    print("hey $s");
+  List<Todo> todos = [];
+  TodoProvider todoProvider ;
+  
+  HomeScreenState(){
+    todoProvider = new TodoProvider();
   }
+
   @override
   void initState() {
     fetchData();
     super.initState();
   }
-  checkboxChange(int i,bool v){
-    print("Checkbox $done[$i]");
-    this.setState( (){
-      done[i] = v;
-      print(done);
-    });
-  }
   fetchData() async{
-    TodoProvider todoProvider = new TodoProvider();
     await todoProvider.open();
     var res = await todoProvider.getTodos();
     await todoProvider.close();
     setState((){
       print(res);
-      d.clear();
-      res.forEach((item) => d.add(item.title));
-      res.forEach((item) => done.add(item.done));
+      todos.clear();
+      todos.addAll(res);
     });
+  }
+
+  Future<int> updateTodo (Todo todo) async{
+    await todoProvider.open();
+    var res = await todoProvider.update(todo);
+    await todoProvider.close();
+    return res;
   }
 
   @override
@@ -60,21 +62,25 @@ class HomeScreenState extends State<HomeScreen> {
         child: Icon(Icons.add),
       ),
       body : ListView.builder(
-        itemCount: d.length,
+        itemCount: todos.length,
         itemBuilder: (BuildContext context,int index){
           return new Card(
-           child: Container(
-             child: CheckboxListTile(
-               value: done[index],
-               onChanged:  checkboxChange(index,true),
-               title: Text(d[index]),
-             ),
-            //  child: ListTile(
-            //    title: Text(d[index]),
-               
-            //    trailing:IconButton(onPressed:(){ youcallme(index); },icon: Icon(Icons.delete),),
-            //    leading: Checkbox(onChanged:checkboxChange(index), value: done[index] ),
-            //  ),
+           child: Column(
+            children: <Widget>[
+              ListTile(
+                title: Text(todos[index].title),
+                ),
+              Checkbox(value: todos[index].done,onChanged: (bool value) async{
+                var item = todos[index];
+                item.done = value;
+                var res = await updateTodo(item);
+                if (res > 0) {
+                  setState((){
+                    todos[index] = item;
+                  });
+                }
+              },),
+            ],
             ),
           );
         }
