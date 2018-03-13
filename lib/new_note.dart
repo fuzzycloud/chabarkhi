@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'note_type_provider.dart';
-
+import 'Home.dart';
 class NewNotes extends StatefulWidget {
   const NewNotes({Key key}) : super(key:key);
   @override
@@ -16,9 +16,11 @@ class NewNotesState extends State<NewNotes> {
     Todo x = await todoProvider.insert(todo);
     await todoProvider.close();
     print("Value inserted $x");
-    setState(() {
+    setState(() async {
       todo = new Todo();
-    });
+      // HomeScreenState home = new HomeScreenState();
+      // await home.fetchData();
+  });
   }
 
   void valOnChange(s) {

@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "705951420422",
+    "firebase_url": "https://chabarkhi-1e25d.firebaseio.com",
+    "project_id": "chabarkhi-1e25d",
+    "storage_bucket": "chabarkhi-1e25d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705951420422:android:44f87d9b1c076d72",
+        "android_client_info": {
+          "package_name": "com.fuzzycloud.chabarkhi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "705951420422-1ga3bkanu8tvpln2rtgi9qfuu23aeg3k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSYHB8DszPDDQb1U4IYiIqfq6s7qgM15A"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

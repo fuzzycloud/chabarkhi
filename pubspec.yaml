@@ -16,6 +16,11 @@ dependencies:
     #   pluginClass: PathProviderPlugin
   sqflite: any
   path_provider: any
+  # firebase_analytics: 0.0.4
+  usage : any
+  # admob : any
+  flutter_localizations:
+    sdk: flutter
   # collection: any
   # intl: any
   # intl_translation: 0.15.0 # TRANSITIVE DEPENDENCY
