@@ -17,7 +17,7 @@ class Chabarkhi extends  StatelessWidget{
           '/NewNotes': (BuildContext context) => NewNotes(),
           '/Home': (BuildContext context) => HomeScreen()
         },
-        title: "Chabarkhi",
+        title: "Chabar",
         home:  new HomeScreen(),
     );
   }

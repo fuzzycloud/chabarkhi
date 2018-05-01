@@ -34,12 +34,14 @@ class HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Chabarkhi'),
+        title: Text('Chabarkhi',style: new TextStyle(color: Colors.black),),
+        backgroundColor: Colors.grey[100],
         centerTitle:true,
         primary:true,
         actions: <Widget>[
           IconButton(
           icon: Icon(Icons.replay),
+          color: Colors.blueAccent[100],
           onPressed: fetchData,
         )]
       ),
@@ -47,18 +49,20 @@ class HomeScreenState extends State<HomeScreen> {
         onPressed: (){
           Navigator.of(context).pushNamed('/NewNotes');
         },
+        backgroundColor: Colors.blueAccent[100],
         child: Icon(Icons.add),
       ),
       body : ListView.builder(
         itemCount: d.length,
         itemBuilder: (BuildContext context,int index){
-          return new Card(
-            color: Colors.red,
-            child: Row(children: <Widget>[
-              Text(
-                d[index]
+          return new Container (
+            padding: const EdgeInsets.fromLTRB(20.0, 10.0 , 20.0, 10.0),
+            color: Colors.red[100],
+            child: new Row(children: <Widget>[
+              new Text(
+                d[index], style: new TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0),
                 ),
-            ],
+              ],
             )
           );
         }
