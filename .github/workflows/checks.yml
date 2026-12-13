@@ -1,0 +1,33 @@
+name: Reusable quality checks
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - name: Formatting, analysis, tests and coverage
+        run: bash tool/ci_checks.sh
+      - name: Build Android debug APK
+        shell: bash
+        run: flutter build apk --debug --no-pub 2>&1 | tee reports/android-debug-build.txt
+      - name: Upload complete reports
+        if: always()
+        id: reports
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: quality-reports
+          path: reports/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Link reports
+        if: always() && steps.reports.outcome == 'success'
+        env:
+          ARTIFACT_URL: ${{ steps.reports.outputs.artifact-url }}
+        run: echo "[Download the HTML coverage, JUnit, screenshots and logs]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"

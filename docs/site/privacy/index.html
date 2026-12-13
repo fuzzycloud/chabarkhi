@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy and storage · Chabarkhi</title><meta name="description" content="How Chabarkhi stores notes and version history locally, excludes backups, and removes data when a note is deleted forever.">
+<link rel="canonical" href="https://fuzzycloud.github.io/chabarkhi/privacy/"><link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="36" height="40">Chabarkhi</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../install/">Install</a><a href="../colophon/">Colophon</a><a href="https://github.com/fuzzycloud/chabarkhi">Source</a></nav></header>
+
+<main id="main" class="article"><h1>A space that stays yours.</h1><p class="intro">Chabarkhi does not collect your notes. It stores them on your device.</p>
+<h2>No account, no tracking</h2><p>The app has no account system, analytics, ads, cloud sync, or runtime network requests. Its fonts are bundled locally. The Android release does not request internet permission.</p>
+<h2>Notes and earlier versions</h2><p>Notes, checklist items, their committed edit history, and appearance preferences live in the app’s private SQLite storage. Earlier versions stay there until you delete the note forever. Moving a note to trash is reversible; trash does not expire automatically.</p>
+<h2>Protection and backups</h2><p>The app relies on the operating system’s sandbox and device protection. It does not add an application encryption password. Someone with access to the device’s private files could inspect the database.</p><p>App data is excluded from Android automatic cloud backup and device transfer. The iOS implementation excludes its private storage directory before opening the database. There is no cloud recovery service.</p>
+<h2>Deleting data</h2><p>Delete forever removes a note’s browsing record and its complete event stream. SQLite secure-delete is enabled. This is application-level deletion, not a promise of forensic erasure from flash storage or copies made outside the app. Uninstalling removes the app’s notes and preferences.</p>
+<h2>This website and downloads</h2><p>This documentation is hosted on GitHub Pages and APKs are hosted on GitHub Releases. Visiting or downloading involves GitHub’s hosting infrastructure and its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy practices</a>. The site adds no analytics, tracking scripts, or external font requests.</p>
+<h2>Questions</h2><p>Contact <a href="https://fuzzycloud.in/">Fuzzy Cloud</a>, or open a <a href="https://github.com/fuzzycloud/chabarkhi/issues">repository issue</a> without including private note content.</p></main>
+<footer><span>Made by <a href="https://fuzzycloud.in/">Fuzzy Cloud</a> and <a href="https://kunjan.in/">Kunjan Dalal</a>.</span><span><a href="../privacy/">Privacy</a> · <a href="https://github.com/fuzzycloud/chabarkhi/actions/workflows/ci.yml">Checks &amp; coverage</a></span></footer>
+</body></html>

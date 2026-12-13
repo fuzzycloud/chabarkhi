@@ -17,3 +17,12 @@ packages
 .code-review-graph/
 *.iml
 coverage/
+
+# Local quality reports and release credentials
+reports/
+dist/
+*.jks
+*.keystore
+*.p12
+key.properties
+__pycache__/

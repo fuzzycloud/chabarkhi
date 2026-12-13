@@ -1,0 +1,24 @@
+name: Project Flutter toolchain
+description: Read the committed SDK version and install the Android build toolchain.
+runs:
+  using: composite
+  steps:
+    - name: Read Flutter version
+      id: sdk
+      shell: bash
+      run: |
+        version="$(tr -d '[:space:]' < .flutter-version)"
+        [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+      with:
+        distribution: temurin
+        java-version: '21'
+    - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+      with:
+        channel: stable
+        flutter-version: ${{ steps.sdk.outputs.version }}
+        cache: true
+    - name: Resolve locked dependencies
+      shell: bash
+      run: flutter pub get --enforce-lockfile

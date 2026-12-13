@@ -1,0 +1,6 @@
+# Copy to android/key.properties and keep the real file private.
+# Use an absolute path. Backslashes in Windows paths must be escaped.
+storeFile=/absolute/path/to/chabarkhi-release.jks
+storePassword=replace-locally
+keyAlias=chabarkhi
+keyPassword=replace-locally
