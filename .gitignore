@@ -8,3 +8,12 @@ build/
 ios/.generated/
 packages
 .flutter-plugins
+
+# Local SDK and tooling state
+.dart_tool/
+.flutter-plugins-dependencies
+.metadata.tmp
+.serena/
+.code-review-graph/
+*.iml
+coverage/

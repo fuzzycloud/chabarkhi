@@ -1,63 +1,66 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'note_type_provider.dart';
 
 class NewNotes extends StatefulWidget {
-  const NewNotes({Key key}) : super(key:key);
+  const NewNotes({super.key});
+
   @override
-  NewNotesState createState() => new NewNotesState();
+  State<NewNotes> createState() => _NewNotesState();
 }
 
-class NewNotesState extends State<NewNotes> {
-  final TextEditingController controller = new TextEditingController();
-  Todo todo = new Todo();
-  void addNewNote(String s) async {
-    TodoProvider todoProvider = new TodoProvider();
-    await todoProvider.open();
-    Todo x = await todoProvider.insert(todo);
-    await todoProvider.close();
-    print("Value inserted $x");
-    setState(() {
-      todo = new Todo();
-    });
+class _NewNotesState extends State<NewNotes> {
+  final _controller = TextEditingController();
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
-  void valOnChange(s) {
-    setState(() {
-      todo.title = s;
-      todo.done = false;
-    });
+  Future<void> _save() async {
+    final title = _controller.text.trim();
+    if (title.isEmpty || _saving) return;
+    setState(() => _saving = true);
+    final provider = TodoProvider();
+    try {
+      await provider.open();
+      try {
+        await provider.insert(Todo(title: title));
+      } finally {
+        await provider.close();
+      }
+      if (mounted) Navigator.of(context).pop();
+    } catch (_) {
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not save. Please try again.')),
+        );
+      }
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text('New note'),
-        ),
-        body: Container(
-          padding: EdgeInsets.all(32.0),
-          child: Center(
-            child: Column(
-              children: <Widget>[
-                Text('Enter your text here...'),
-                TextField(
-                  onChanged: (String value) {
-                    valOnChange(value);
-                  },
-                  decoration:
-                      InputDecoration(hintText: "what you wanna do today"),
-                  controller: controller,
-                ),
-                RaisedButton(
-                    child: Text('Add'),
-                    onPressed: () {
-                      addNewNote("Pressed");
-                      setState(() {});
-                      controller.text = "";
-                    })
-              ],
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('New note')),
+    body: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        children: [
+          TextField(
+            controller: _controller,
+            decoration: const InputDecoration(
+              hintText: 'Enter your text here…',
             ),
           ),
-        ));
-  }
+          ElevatedButton(
+            onPressed: _saving ? null : _save,
+            child: Text(_saving ? 'Saving…' : 'Add'),
+          ),
+        ],
+      ),
+    ),
+  );
 }

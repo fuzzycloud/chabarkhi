@@ -1,25 +1,23 @@
-import 'package:flutter/material.dart';
-import 'package:chabarkhi/Home.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'Home.dart';
 import 'new_note.dart';
+
 void main() {
-  // DatabaseClient dc = new DatabaseClient();
-  runApp( new Chabarkhi());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const Chabarkhi());
 }
 
-class Chabarkhi extends  StatelessWidget{
-  Chabarkhi() {
-    print("Chabarkhi constructor called");
-  }
+class Chabarkhi extends StatelessWidget {
+  const Chabarkhi({super.key});
+
   @override
-  Widget build(BuildContext context){
-    return MaterialApp(
-        routes: <String,WidgetBuilder>{
-          '/NewNotes': (BuildContext context) => NewNotes(),
-          '/Home': (BuildContext context) => HomeScreen()
-        },
-        title: "Chabarkhi",
-        home:  new HomeScreen(),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'Chabarkhi',
+    routes: {
+      '/NewNotes': (context) => const NewNotes(),
+      '/Home': (context) => const HomeScreen(),
+    },
+    home: const HomeScreen(),
+  );
 }
-

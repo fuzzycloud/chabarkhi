@@ -1,27 +1,15 @@
-import 'dart:async';
-import 'dart:io';
-
-import 'package:path/path.dart';
+import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
 class DatabaseHelper {
+  // Keep the original location so existing notes survive the upgrade.
   static Future<String> getPath() async {
-    Directory path = await getApplicationDocumentsDirectory();
-    String p = join(path.path, "chabarkhi.db");
-    return p;
+    final directory = await getApplicationDocumentsDirectory();
+    return path.join(directory.path, 'chabarkhi.db');
   }
 
-  static Future deleteChabarkhiDatabase() async {
-    var path = await getPath();
-    if (await new Directory(dirname(path)).exists()) {
-      await deleteDatabase(path);
-    } else {
-      try {
-        await new Directory(dirname(path)).create(recursive: true);
-      } catch (e) {
-        print(e);
-      }
-    }
+  static Future<void> deleteChabarkhiDatabase() async {
+    await deleteDatabase(await getPath());
   }
 }

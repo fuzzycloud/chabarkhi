@@ -1,1 +1,1 @@
-flutter run --preview-dart-2
+flutter run
